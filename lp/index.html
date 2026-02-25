@@ -139,6 +139,14 @@
     height: 2px;
     background: rgba(0,0,0,0.6);
   }
+  .digit-card.flip {
+    animation: cardFlip 0.4s ease-in-out;
+  }
+  @keyframes cardFlip {
+    0% { transform: perspective(200px) rotateX(0); }
+    50% { transform: perspective(200px) rotateX(90deg); }
+    100% { transform: perspective(200px) rotateX(0); }
+  }
   .colon {
     display: flex;
     flex-direction: column;
@@ -450,15 +458,15 @@
       あなたのiPhoneを、時を超えるデスクコンパニオンに。
     </p>
 
-    <div class="clock-mockup">
-      <div class="digit-card">1</div>
-      <div class="digit-card">4</div>
+    <div class="clock-mockup" id="live-clock">
+      <div class="digit-card" id="h0">0</div>
+      <div class="digit-card" id="h1">0</div>
       <div class="colon"><div class="colon-dot"></div><div class="colon-dot"></div></div>
-      <div class="digit-card">2</div>
-      <div class="digit-card">3</div>
+      <div class="digit-card" id="m0">0</div>
+      <div class="digit-card" id="m1">0</div>
       <div class="colon"><div class="colon-dot"></div><div class="colon-dot"></div></div>
-      <div class="digit-card">5</div>
-      <div class="digit-card">8</div>
+      <div class="digit-card" id="s0">0</div>
+      <div class="digit-card" id="s1">0</div>
     </div>
 
     <a href="#features" class="hero-cta" data-lang="en">Explore Features</a>
@@ -686,6 +694,27 @@ function setLang(lang) {
 
 // Auto-detect Japanese browser
 if (navigator.language.startsWith('ja')) setLang('ja');
+
+// Live clock
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  const ids = ['h0','h1','m0','m1','s0','s1'];
+  const vals = [h[0], h[1], m[0], m[1], s[0], s[1]];
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.textContent !== vals[i]) {
+      el.textContent = vals[i];
+      el.classList.remove('flip');
+      void el.offsetWidth; // reflow
+      el.classList.add('flip');
+    }
+  });
+}
+updateClock();
+setInterval(updateClock, 1000);
 </script>
 </body>
 </html>
