@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mid-Century Modern Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #CC5500;
+    --teal: #008080;
+    --beige: #C8AD7F;
+    --brown: #5C3317;
+    --cream: #F5F0E8;
+    --dark: #1A1A1A;
+    --warm-white: #FAF7F2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+    background: var(--warm-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ---- Language Toggle ---- */
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    gap: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--orange);
+  }
+  .lang-btn {
+    padding: 6px 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    color: var(--orange);
+  }
+  .lang-btn.active {
+    background: var(--orange);
+    color: white;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--dark);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(204,85,0,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(0,128,128,0.1) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    border: 1.5px solid var(--orange);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--orange); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 540px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  /* Flip clock mockup */
+  .clock-mockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .digit-card {
+    width: 72px;
+    height: 100px;
+    background: #1E1E1E;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    font-weight: 800;
+    font-family: 'Outfit', monospace;
+    color: #F0F0F0;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .digit-card::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 2px;
+    background: rgba(0,0,0,0.6);
+  }
+  .colon {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .colon-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 14px 36px;
+    background: var(--orange);
+    color: white;
+    text-decoration: none;
+    border-radius: 28px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(204,85,0,0.4);
+  }
+
+  /* ---- Section Base ---- */
+  section {
+    padding: 100px 24px;
+  }
+  .section-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(26,26,26,0.65);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* ---- Concept ---- */
+  .concept {
+    background: var(--cream);
+  }
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-top: 48px;
+  }
+  .concept-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .color-card {
+    aspect-ratio: 1;
+    border-radius: 16px;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .color-card.dark-text { color: rgba(0,0,0,0.7); }
+
+  /* ---- Features ---- */
+  .features {
+    background: var(--dark);
+    color: white;
+  }
+  .features .section-desc { color: rgba(255,255,255,0.5); }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: transform 0.2s, border-color 0.3s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange);
+  }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .feature-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .feature-card p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ---- Interactive ---- */
+  .interactive { background: var(--warm-white); }
+  .interactive-demo {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    margin-top: 48px;
+  }
+  .demo-visual {
+    flex: 0 0 320px;
+    height: 200px;
+    background: var(--dark);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .demo-visual .digit-card {
+    width: 56px;
+    height: 78px;
+    font-size: 46px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .demo-visual .digit-card:hover {
+    transform: perspective(200px) rotateX(-8deg);
+  }
+  .touch-hint {
+    position: absolute;
+    bottom: 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .demo-text { flex: 1; }
+  .demo-text h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .demo-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(26,26,26,0.6);
+    line-height: 1.7;
+  }
+
+  /* ---- Lifestyle ---- */
+  .lifestyle {
+    background: var(--cream);
+    text-align: center;
+  }
+  .lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .lifestyle-card {
+    padding: 40px 24px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .lifestyle-card .emoji {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+  .lifestyle-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .lifestyle-card p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(26,26,26,0.55);
+    line-height: 1.6;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 48px 24px;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+  footer .app-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  /* ---- Screenshots Gallery ---- */
+  .screenshots { background: var(--warm-white); text-align: center; }
+  .phone-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 56px;
+    flex-wrap: wrap;
+  }
+  .phone-frame {
+    width: 220px;
+    background: #000;
+    border-radius: 32px;
+    padding: 12px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+  }
+  .phone-frame:hover { transform: translateY(-8px); }
+  .phone-frame img {
+    width: 100%;
+    border-radius: 22px;
+    display: block;
+  }
+  .phone-label {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(26,26,26,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .concept-grid { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .interactive-demo { flex-direction: column; }
+    .demo-visual { flex: none; width: 100%; height: 160px; }
+    .lifestyle-grid { grid-template-columns: 1fr; }
+    .clock-mockup { gap: 8px; }
+    .digit-card { width: 52px; height: 72px; font-size: 42px; }
+    .phone-gallery { gap: 20px; }
+    .phone-frame { width: 160px; border-radius: 24px; padding: 8px; }
+    .phone-frame img { border-radius: 17px; }
+  }
+
+  /* ---- Language visibility ---- */
+  [data-lang="ja"] { display: none; }
+  body.ja [data-lang="en"] { display: none; }
+  body.ja [data-lang="ja"] { display: revert; }
+</style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+  <button class="lang-btn" onclick="setLang('ja')" id="btn-ja">JA</button>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge" data-lang="en">iOS App</div>
+    <div class="hero-badge" data-lang="ja">iOS App</div>
+
+    <h1 data-lang="en">Mid-Century<br><span>Modern Time</span></h1>
+    <h1 data-lang="ja">Mid-Century<br><span>Modern Time</span></h1>
+
+    <p class="hero-sub" data-lang="en">
+      A flip clock born from the golden age of design.<br>
+      Turn your iPhone into a timeless desk companion.
+    </p>
+    <p class="hero-sub" data-lang="ja">
+      デザインの黄金時代から生まれたフリップクロック。<br>
+      あなたのiPhoneを、時を超えるデスクコンパニオンに。
+    </p>
+
+    <div class="clock-mockup">
+      <div class="digit-card">1</div>
+      <div class="digit-card">4</div>
+      <div class="colon"><div class="colon-dot"></div><div class="colon-dot"></div></div>
+      <div class="digit-card">2</div>
+      <div class="digit-card">3</div>
+      <div class="colon"><div class="colon-dot"></div><div class="colon-dot"></div></div>
+      <div class="digit-card">5</div>
+      <div class="digit-card">8</div>
+    </div>
+
+    <a href="#features" class="hero-cta" data-lang="en">Explore Features</a>
+    <a href="#features" class="hero-cta" data-lang="ja">Features</a>
+  </div>
+</section>
+
+<!-- ==================== CONCEPT ==================== -->
+<section class="concept">
+  <div class="section-inner">
+    <div class="section-label" data-lang="en">Design Philosophy</div>
+    <div class="section-label" data-lang="ja">Design Philosophy</div>
+
+    <div class="concept-grid">
+      <div>
+        <h2 class="section-title" data-lang="en">Analog soul,<br>digital craft.</h2>
+        <h2 class="section-title" data-lang="ja">アナログの魂、<br>デジタルの技。</h2>
+        <p class="section-desc" data-lang="en">
+          Inspired by the split-flap clocks of the 1960s &mdash; the kind you'd find
+          on a teak credenza next to an Eames chair. Every card flip is rendered
+          with realistic 3D perspective and subtle shadow, just like the real thing.
+        </p>
+        <p class="section-desc" data-lang="ja">
+          1960年代のスプリットフラップ時計にインスパイア。チーク材のクレデンツァの上、
+          イームズチェアの隣に置かれていたあの時計。リアルな3Dパースペクティブと
+          繊細なシャドウで、本物のパタパタを再現しました。
+        </p>
+      </div>
+      <div class="concept-visual">
+        <div class="color-card" style="background: var(--orange);">Orange</div>
+        <div class="color-card" style="background: var(--teal);">Turquoise</div>
+        <div class="color-card dark-text" style="background: var(--beige);">Beige</div>
+        <div class="color-card" style="background: var(--brown);">Brown</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCREENSHOTS ==================== -->
+<section class="screenshots">
+  <div class="section-inner">
+    <div class="section-label" data-lang="en">Screenshots</div>
+    <div class="section-label" data-lang="ja">スクリーンショット</div>
+
+    <h2 class="section-title" data-lang="en">One app. Seven moods.</h2>
+    <h2 class="section-title" data-lang="ja">ひとつのアプリ。7つの表情。</h2>
+
+    <div class="phone-gallery">
+      <div>
+        <div class="phone-frame">
+          <img src="images/clock-black.png" alt="Clock - Black">
+        </div>
+        <div class="phone-label">Black</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="images/clock-orange.png" alt="Clock - Orange">
+        </div>
+        <div class="phone-label">Orange</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="images/clock-teal.png" alt="Clock - Turquoise">
+        </div>
+        <div class="phone-label">Turquoise</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="images/clock-beige.png" alt="Clock - Beige">
+        </div>
+        <div class="phone-label">Beige</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FEATURES ==================== -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-label">Features</div>
+
+    <h2 class="section-title" data-lang="en">Everything you need.<br>Nothing you don't.</h2>
+    <h2 class="section-title" data-lang="ja">必要なものを、すべて。<br>余計なものは、何も。</h2>
+    <p class="section-desc" data-lang="en">Three modes. Seven colors. One beautiful experience.</p>
+    <p class="section-desc" data-lang="ja">3つのモード。7つのカラー。ひとつの美しい体験。</p>
+
+    <div class="feature-grid">
+      <!-- Clock -->
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(204,85,0,0.15); color: var(--orange);">&#9201;</div>
+        <h3 data-lang="en">Flip Clock</h3>
+        <h3 data-lang="ja">フリップクロック</h3>
+        <p data-lang="en">HH:MM:SS display with realistic 3D card-flip animation. Date shown below in Outfit typeface.</p>
+        <p data-lang="ja">HH:MM:SS表示、リアルな3Dカードフリップアニメーション。日付はOutfitフォントで表示。</p>
+      </div>
+
+      <!-- Timer -->
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(0,128,128,0.15); color: var(--teal);">&#9203;</div>
+        <h3 data-lang="en">Countdown Timer</h3>
+        <h3 data-lang="ja">カウントダウンタイマー</h3>
+        <p data-lang="en">Set minutes and seconds with an intuitive wheel picker. Sound alert when time is up.</p>
+        <p data-lang="ja">直感的なホイールピッカーで分・秒を設定。時間になったらサウンドでお知らせ。</p>
+      </div>
+
+      <!-- Pomodoro -->
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(220,50,50,0.15); color: #DC3232;">&#127813;</div>
+        <h3 data-lang="en">Pomodoro Timer</h3>
+        <h3 data-lang="ja">ポモドーロタイマー</h3>
+        <p data-lang="en">25 min focus / 5 min break cycles. Auto-advance, skip, pause &mdash; stay in your flow.</p>
+        <p data-lang="ja">25分集中 / 5分休憩のサイクル。自動進行、スキップ、一時停止 &mdash; フローを途切れさせない。</p>
+      </div>
+
+      <!-- Colors -->
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(200,173,127,0.25); color: var(--brown);">&#127912;</div>
+        <h3 data-lang="en">7 Background Colors</h3>
+        <h3 data-lang="ja">7色のバックグラウンド</h3>
+        <p data-lang="en">Black, Orange, Beige, Turquoise, Yellow, Brown, White. Match your room, match your mood.</p>
+        <p data-lang="ja">ブラック、オレンジ、ベージュ、ターコイズ、イエロー、ブラウン、ホワイト。部屋に、気分に合わせて。</p>
+      </div>
+
+      <!-- Music -->
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(200,50,120,0.15); color: #C83278;">&#9835;</div>
+        <h3 data-lang="en">Music Controls</h3>
+        <h3 data-lang="ja">ミュージックコントロール</h3>
+        <p data-lang="en">Apple Music playback bar with quick-launch for Spotify, Amazon Music, and YouTube Music.</p>
+        <p data-lang="ja">Apple Music再生バー。Spotify、Amazon Music、YouTube Musicへのクイック起動も。</p>
+      </div>
+
+      <!-- Message -->
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(0,128,128,0.15); color: var(--teal);">&#9998;</div>
+        <h3 data-lang="en">Custom Message</h3>
+        <h3 data-lang="ja">カスタムメッセージ</h3>
+        <p data-lang="en">Display your goal, store name, or daily mantra above the clock. Your space, your words.</p>
+        <p data-lang="ja">目標、店舗名、今日のマントラを時計の上に表示。あなたの空間に、あなたの言葉を。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INTERACTIVE ==================== -->
+<section class="interactive">
+  <div class="section-inner">
+    <div class="section-label" data-lang="en">Playful Details</div>
+    <div class="section-label" data-lang="ja">遊び心のあるディテール</div>
+
+    <div class="interactive-demo">
+      <div class="demo-visual">
+        <div class="digit-card" style="margin-right:4px">3</div>
+        <div class="digit-card">7</div>
+        <span class="touch-hint" data-lang="en">touch to play</span>
+        <span class="touch-hint" data-lang="ja">タッチして遊ぶ</span>
+      </div>
+      <div class="demo-text">
+        <h3 data-lang="en">Touch. Knock. Watch it recover.</h3>
+        <h3 data-lang="ja">触れる。ずらす。戻っていく。</h3>
+        <p data-lang="en">
+          Tap any digit in clock mode and it tilts, flips to a random number,
+          then pata-pata-pata &mdash; flips its way back to the correct time,
+          one card at a time. Haptic feedback on every flip. A small joy
+          in between your tasks.
+        </p>
+        <p data-lang="ja">
+          時計モードで数字をタップすると、カードが傾いてランダムな数字にフリップ。
+          そしてパタパタパタ &mdash; 1枚ずつ正しい時刻まで戻っていきます。
+          フリップのたびに心地よい振動。タスクの合間の、小さな喜び。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LIFESTYLE ==================== -->
+<section class="lifestyle">
+  <div class="section-inner">
+    <div class="section-label" data-lang="en">Use Cases</div>
+    <div class="section-label" data-lang="ja">使い方</div>
+
+    <h2 class="section-title" data-lang="en">Fits your lifestyle.</h2>
+    <h2 class="section-title" data-lang="ja">あなたのライフスタイルに。</h2>
+
+    <div class="lifestyle-grid">
+      <div class="lifestyle-card">
+        <div class="emoji">&#128218;</div>
+        <h3 data-lang="en">Deep Work Desk</h3>
+        <h3 data-lang="ja">集中デスクに</h3>
+        <p data-lang="en">Pomodoro mode + keep screen on. A beautiful focus companion that stays out of your way.</p>
+        <p data-lang="ja">ポモドーロ + 画面オン維持。邪魔にならない、美しい集中のパートナー。</p>
+      </div>
+      <div class="lifestyle-card">
+        <div class="emoji">&#9749;</div>
+        <h3 data-lang="en">Cafe & Shop Display</h3>
+        <h3 data-lang="ja">カフェ・店舗の時計に</h3>
+        <p data-lang="en">Set your store name as the message, pick a color that matches your interior. Instant branded clock.</p>
+        <p data-lang="ja">メッセージに店舗名を。インテリアに合う色を選ぶだけで、ブランド時計の完成。</p>
+      </div>
+      <div class="lifestyle-card">
+        <div class="emoji">&#127961;</div>
+        <h3 data-lang="en">Bedside Clock</h3>
+        <h3 data-lang="ja">ベッドサイドに</h3>
+        <p data-lang="en">Dark background, subtle glow. No blue-light glare &mdash; just the time, beautifully told.</p>
+        <p data-lang="ja">ダーク背景にやわらかな光。ブルーライトの眩しさなし。時間だけを、美しく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="app-name">Mid-Century Modern Time</div>
+  <p data-lang="en">Designed for those who appreciate timeless aesthetics.</p>
+  <p data-lang="ja">タイムレスな美学を愛するすべての人へ。</p>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.body.classList.toggle('ja', lang === 'ja');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+}
+
+// Auto-detect Japanese browser
+if (navigator.language.startsWith('ja')) setLang('ja');
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSAppleMusicUsageDescription</key>
+    <string>PataPata needs access to Apple Music to display now playing info and control playback.</string>
+    <key>UIAppFonts</key>
+    <array>
+        <string>Outfit-Medium.ttf</string>
+    </array>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>spotify</string>
+        <string>amznmp3</string>
+        <string>youtubemusic</string>
+        <string>music</string>
+    </array>
+</dict>
+</plist>
