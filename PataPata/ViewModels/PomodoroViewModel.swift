@@ -85,6 +85,7 @@ final class PomodoroViewModel: ObservableObject {
     // MARK: - Timer
 
     private func startTimer() {
+        timer?.cancel()
         timer = Timer.publish(every: 1, on: .main, in: .common)
             .autoconnect()
             .sink { [weak self] _ in
